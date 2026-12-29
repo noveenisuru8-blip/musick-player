@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1db954" />
+  <link rel="manifest" href="./manifest.json" />
   <title>PulseMusic</title>
   <style>
     :root {
@@ -14,7 +16,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #1db954;
-      --accent-soft: rgba(29, 185, 84, 0.16);
       --liked: #fb7185;
     }
 
@@ -238,9 +239,13 @@
       border: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.72rem;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .mini-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
@@ -255,7 +260,6 @@
 
     .like-btn.liked { color: var(--liked); }
 
-    /* Queue Drawer */
     .queue-drawer {
       position: fixed;
       right: 16px;
@@ -304,7 +308,6 @@
     .queue-item:hover { background: var(--surface-hover); }
     .queue-item img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
 
-    /* Spotify-style Bottom Bar */
     .player {
       position: fixed;
       left: 0;
@@ -380,10 +383,10 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .vol-wrap { display: flex; align-items: center; gap: 6px; width: 110px; }
+    .vol-wrap { display: flex; align-items: center; gap: 6px; width: 100px; }
 
     @media (max-width: 820px) {
       .app { grid-template-columns: 1fr; }
@@ -397,7 +400,7 @@
       }
       .nav-list { flex-direction: row; }
       .player { grid-template-columns: 1fr auto; height: auto; padding: 12px 14px; }
-      .right-controls { display: none; }
+      .vol-wrap { display: none; }
     }
   </style>
 </head>
@@ -468,6 +471,7 @@
     </div>
 
     <div class="right-controls">
+      <a class="mini-btn" id="ytLinkBtn" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube ↗</a>
       <button class="mini-btn" id="queueToggleBtn">Queue</button>
       <div class="vol-wrap">
         <span>🔊</span>
@@ -496,6 +500,7 @@
     const playerArt = document.getElementById('playerArt');
     const playerTitle = document.getElementById('playerTitle');
     const playerArtist = document.getElementById('playerArtist');
+    const ytLinkBtn = document.getElementById('ytLinkBtn');
     const navDiscover = document.getElementById('navDiscover');
     const navLiked = document.getElementById('navLiked');
     const likedCount = document.getElementById('likedCount');
@@ -608,6 +613,7 @@
       playerArt.src = art;
       playerTitle.textContent = t.trackName;
       playerArtist.textContent = t.artistName;
+      ytLinkBtn.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.trackName} ${t.artistName}`)}`;
       playBtn.textContent = '⏸';
       ambientGlow.style.background = `radial-gradient(circle at 25% 20%, rgba(29, 185, 84, 0.24), transparent 50%), url("${art}") center/cover no-repeat`;
       renderTracks(currentView === 'liked' ? likedTracks : tracks);
@@ -722,6 +728,12 @@
     });
 
     volBar.addEventListener('input', () => { audio.volume = volBar.value; });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     updateLikedCount();
     renderQueue();
