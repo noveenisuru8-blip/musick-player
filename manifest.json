@@ -1,0 +1,17 @@
+{
+  "name": "PulseMusic",
+  "short_name": "PulseMusic",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090c10",
+  "theme_color": "#1db954",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23090c10'/%3E%3Ccircle cx='96' cy='96' r='52' fill='%231db954'/%3E%3Cpolygon points='82,70 82,122 126,96' fill='%23051109'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
